@@ -1,0 +1,147 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小五指数 FIVE INDEX · 玩SOXL的小五</title>
+<meta name="description" content="小五指数 FIVE INDEX。一万美元 SOXL 实盘记录，不充值、不喊单、不卖焦虑。A $10,000 live record: no deposits, no calls, no fear-selling.">
+<meta name="keywords" content="小五指数,FIVE INDEX,SOXL,实盘记录,live trading record">
+
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#1b1b18}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     -webkit-font-smoothing:antialiased;line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:44px 24px 96px}
+.langbar{font-size:12px;letter-spacing:.1em;color:#8a8878;margin-bottom:18px}
+.langbar a{border:none;color:#b3b0a0}
+.langbar a:hover{color:#1b1b18}
+.brand{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#1b1b18;font-weight:600}
+.brand span{color:#8a8878;margin-left:10px;font-weight:500}
+.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #eceae2;padding-bottom:16px}
+.top .m{font-size:14px;color:#8a8878;font-variant-numeric:tabular-nums;text-align:right}
+.top .m .en{display:block;font-size:11px;letter-spacing:.04em;color:#b3b0a0;margin-top:4px}
+.hero{padding:40px 0 8px}
+.date{font-size:20px;color:#8a8878;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.value{font-size:72px;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;margin-top:6px}
+.gram{font-size:24px;color:#b08a2c;font-variant-numeric:tabular-nums;margin-top:8px}
+.pts{font-size:14px;color:#8a8878;letter-spacing:.06em;font-variant-numeric:tabular-nums;margin-top:14px}
+.hold{display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:#8a8878;
+      margin-top:18px;border-top:1px solid #eceae2;padding-top:14px}
+.hold b{color:#1b1b18;font-weight:600;font-variant-numeric:tabular-nums;margin:0 2px}
+.chartwrap{margin:26px 0 0;border-top:1px solid #eceae2;padding-top:10px}
+.firstday{padding:58px 0 62px}
+.firstday .fd-cn{font-size:20px;color:#1b1b18;letter-spacing:.02em}
+.firstday .fd-en{font-size:13px;color:#a8a595;margin-top:10px;letter-spacing:.02em}
+.chartwrap svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:22px;font-size:13px;color:#8a8878;margin-top:6px}
+.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.tick{font-size:11px;color:#c2bfb0;margin-top:9px;line-height:1.7;letter-spacing:.02em}
+table{width:100%;border-collapse:collapse;margin-top:44px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8a8878;
+   font-weight:500;padding:0 0 12px;border-bottom:1px solid #1b1b18;vertical-align:bottom}
+th i{display:block;font-style:normal;font-size:10px;letter-spacing:.06em;color:#c2bfb0;
+     margin-top:5px;text-transform:none;font-weight:400;line-height:1.35}
+td{padding:11px 0;border-bottom:1px solid #f0eee6;font-size:15px}
+/* 表格列宽：第 2 列吃掉所有余量；第 3 列右侧留 130px 呼吸位，等于「账户总值」与「黄金计价」的间距；
+   第 3 列表头和数字都用 center，保证表头正对着数字，数字仍贴在黄金列左边（2026-12-03 调）。 */
+th:nth-child(1),td:nth-child(1){padding-right:38px}
+th:nth-child(2),td:nth-child(2){width:100%}
+th:nth-child(3),td:nth-child(3){text-align:center;white-space:nowrap;padding-right:130px}
+th:nth-child(4),td:nth-child(4){text-align:right;white-space:nowrap}
+td.bj,th.bj{font-size:13px;color:#a8a595;font-variant-numeric:tabular-nums}
+.older{margin-top:14px;font-size:12px;color:#b3b0a0;line-height:1.8}
+.older a{border-bottom:1px dotted #cfcabb}
+.bjtag{font-size:13px;color:#b3b0a0;letter-spacing:.02em;margin-left:10px}
+footer{margin-top:44px;font-size:13px;color:#8a8878;line-height:1.9;border-top:1px solid #eceae2;padding-top:20px}
+footer b{color:#1b1b18;font-weight:600}
+footer.en{border-top:1px solid #f0eee6;margin-top:16px;padding-top:16px;color:#9d9a8a}
+a{color:inherit;text-decoration:none;border-bottom:1px dotted #cfcabb}
+td a{border:none}
+td a:hover{color:#b08a2c}
+tr:target{background:#fbf8ea}
+.meta{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:#8a8878;margin-top:26px}
+.meta .col{display:flex;flex-direction:column;gap:7px}
+.goldref{font-size:11px;color:#b3b0a0;line-height:1.7;letter-spacing:.06em}
+.meta a{border-bottom:1px solid #dddad0}
+.meta .hint{border:none;color:#b3b0a0}
+@media(max-width:560px){
+  main{padding:28px 18px 64px}
+  .value{font-size:46px}
+  .gram{font-size:19px}
+  .date{font-size:16px}
+  td,th:nth-child(1){font-size:13px}
+  th:nth-child(1),td:nth-child(1){padding-right:0}
+  th:nth-child(2),td:nth-child(2){width:auto}
+  th:nth-child(3),td:nth-child(3){padding-right:0;white-space:normal}
+  th:nth-child(4),td:nth-child(4){white-space:normal}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="langbar"><a href="#zh">中文</a> · <a href="#en">English</a></div>
+
+  <div class="top">
+    <div class="brand">玩SOXL的小五<span>FIVE</span></div>
+    <div class="m">一万美元实盘 · 不再入金<span class="en">$10,000 live · no deposits, ever</span></div>
+  </div>
+
+  <div class="hero" id="zh">
+    <div class="date">2026.12.2<span class="bjtag">北京时间 12-03 05:00 收盘</span></div>
+    <div class="value">$10,067</div>
+    <div class="gram">84.9 g</div>
+    <div class="pts">小五指数 FIVE INDEX</div>
+  </div>
+  <div class="hold"><span>SOXL <b>25.19</b> SHARES</span><span>GLD <b>6.01</b> SHARES</span><span>SHV <b>61.62</b> SHARES</span><span>CASH <b>212.36</b> USD</span></div>
+
+  <div class="chartwrap">
+    <svg viewBox="0 0 1000 320" preserveAspectRatio="none" role="img" aria-label="account value in USD and in gold"><line x1="6" y1="276.69" x2="994" y2="276.69" stroke="#dddad0" stroke-width="1" stroke-dasharray="5 7"/><polygon points="6.00,320 6.00,276.69 500.00,148.23 994.00,212.22 994.00,320" fill="#f4f2e9"/><polyline points="6.00,276.69 500.00,148.23 994.00,212.22" fill="none" stroke="#2c2c2a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="994.00" cy="212.22" r="6" fill="#2c2c2a"/><polyline points="6.00,276.69 500.00,35.31 994.00,270.59" fill="none" stroke="#b08a2c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="994.00" cy="270.59" r="4.4" fill="#b08a2c"/></svg>
+    <div class="legend">
+      <span><i style="background:#2c2c2a"></i>美元计价 USD</span>
+      <span><i style="background:#b08a2c"></i>黄金计价 Gold</span>
+    </div>
+    <div class="tick">曲线与表格＝每个交易日收盘 ｜ 北京时间＝该交易日美东 16:00 换算过来的时点 ｜ 百分比＝较上一个交易日<br>Curve and table = every US close · Beijing time = 16:00 ET converted · Percentages = change vs the previous close</div>
+  </div>
+
+  <table>
+    <thead><tr>
+      <th>日期<i>US close</i></th>
+      <th class="bj">北京时间<i>Beijing time</i></th>
+      <th>账户总值<i>Account value</i></th>
+      <th>黄金计价<i>Measured in gold</i></th>
+    </tr></thead>
+    <tbody>
+      <tr id="2026-12-02"><td><a href="#2026-12-02">2026.12.2</a></td><td class="bj">12-03 05:00</td><td>$10,067 <span style="color:#b08a2c">−0.6%</span></td><td>84.9 g <span style="color:#b08a2c">−2.2%</span></td></tr>
+      <tr id="2026-12-01"><td><a href="#2026-12-01">2026.12.1</a></td><td class="bj">12-02 05:00</td><td>$10,127 <span style="color:#b08a2c">+1.2%</span></td><td>86.8 g <span style="color:#b08a2c">+2.3%</span></td></tr>
+      <tr id="2026-11-30"><td><a href="#2026-11-30">2026.11.30</a></td><td class="bj">12-01 05:00</td><td>$10,006 <span style="color:#b08a2c">+0.0%</span></td><td>84.9 g <span style="color:#b08a2c">+0.0%</span></td></tr>
+    </tbody>
+  </table>
+  
+
+  <div class="meta">
+    <div class="col">
+      <span>原始数据（Raw data）：<a href="data.csv">data.csv</a>　<a href="feed.xml">RSS</a></span>
+      <span class="goldref">GOLD 2026.11.30 · $117.86 / GRAM<br>
+        $3,665.86 / TROY OUNCE</span>
+    </div>
+    <span class="hint">用这份文件，任何人都能复算出上面每一个数字。<br>
+      Anyone can recompute every number above from this file.</span>
+  </div>
+
+  <footer id="footer-zh">
+    <b>出入金：0</b>。这个账户从第一天起没有进过一分钱，以后也不会。<br>
+    每个交易日美股收盘后更新，表格带北京时间对照。跌破 $2,000 关频道。<br>
+    这只是个人记录，不构成任何投资建议。不荐股，不喊单，不卖焦虑。<br>
+    <a href="changelog.html">更新日志 Changelog</a>
+  </footer>
+
+  <footer class="en" id="en" lang="en">
+    <b>Deposits: 0.</b> Not one dollar has gone in since day one, and none ever will.<br>
+    Updated after every US close. Beijing time is listed beside each date. If the account falls below $2,000, this channel closes.<br>
+    A personal record. Not investment advice. No stock picks, no calls, no fear-selling.
+  </footer>
+</main>
+</body>
+</html>
