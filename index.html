@@ -44,13 +44,19 @@ th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;c
 th i{display:block;font-style:normal;font-size:10px;letter-spacing:.06em;color:#c2bfb0;
      margin-top:5px;text-transform:none;font-weight:400;line-height:1.35}
 td{padding:11px 0;border-bottom:1px solid #f0eee6;font-size:15px}
-/* 表格列宽：第 2 列吃掉所有余量；第 3 列右侧留 130px 呼吸位，等于「账户总值」与「黄金计价」的间距；
-   第 3 列表头和数字都用 center，保证表头正对着数字，数字仍贴在黄金列左边（2026-12-03 调）。 */
+/* 表格列宽：第 3 列（损耗）吃掉所有余量，数字贴在右边、紧挨着「账户总值」；
+   第 4 列表头和数字都用 center，右侧留 130px 呼吸位，等于「账户总值」与「黄金计价」的间距。 */
 th:nth-child(1),td:nth-child(1){padding-right:38px}
-th:nth-child(2),td:nth-child(2){width:100%}
-th:nth-child(3),td:nth-child(3){text-align:center;white-space:nowrap;padding-right:130px}
-th:nth-child(4),td:nth-child(4){text-align:right;white-space:nowrap}
+th:nth-child(2),td:nth-child(2){width:auto}
+th:nth-child(3),td:nth-child(3){width:100%;text-align:right;white-space:nowrap;padding-right:26px}
+th:nth-child(4),td:nth-child(4){text-align:center;white-space:nowrap;padding-right:130px}
+th:nth-child(5),td:nth-child(5){text-align:right;white-space:nowrap}
+td.drag,th.drag{color:#a8684f;font-variant-numeric:tabular-nums}
+th.drag{font-size:11px}
+th.drag i{color:#c9a08e}
 td.bj,th.bj{font-size:13px;color:#a8a595;font-variant-numeric:tabular-nums}
+.micro{margin-top:10px;font-size:12px;color:#a8a595;line-height:1.9;letter-spacing:.02em}
+.micro b{color:#8a8878;font-weight:600}
 .older{margin-top:14px;font-size:12px;color:#b3b0a0;line-height:1.8}
 .older a{border-bottom:1px dotted #cfcabb}
 .bjtag{font-size:13px;color:#b3b0a0;letter-spacing:.02em;margin-left:10px}
@@ -72,6 +78,8 @@ tr:target{background:#fbf8ea}
   th:nth-child(2),td:nth-child(2){width:auto}
   th:nth-child(3),td:nth-child(3){padding-right:0;white-space:normal}
   th:nth-child(4),td:nth-child(4){white-space:normal}
+  th:nth-child(5),td:nth-child(5){white-space:normal}
+  td.drag,th.drag{font-size:12px}
 }
 </style>
 </head>
@@ -105,36 +113,38 @@ tr:target{background:#fbf8ea}
     <thead><tr>
       <th>日期<i>US close</i></th>
       <th class="bj">北京时间<i>Beijing time</i></th>
+      <th class="drag">损耗<i>Tax · Fees · Interest</i></th>
       <th>账户总值<i>Account value</i></th>
       <th>黄金计价<i>Measured in gold</i></th>
     </tr></thead>
     <tbody>
-      <tr id="2026-12-31"><td><a href="#2026-12-31">2026.12.31</a></td><td class="bj">01-01 05:00</td><td>$9,843 <span style="color:#b08a2c">−0.1%</span></td><td>85.4 g <span style="color:#b08a2c">−1.6%</span></td></tr>
-      <tr id="2026-12-30"><td><a href="#2026-12-30">2026.12.30</a></td><td class="bj">12-31 05:00</td><td>$9,857 <span style="color:#b08a2c">−0.6%</span></td><td>86.8 g <span style="color:#b08a2c">+0.3%</span></td></tr>
-      <tr id="2026-12-29"><td><a href="#2026-12-29">2026.12.29</a></td><td class="bj">12-30 05:00</td><td>$9,913 <span style="color:#b08a2c">−0.9%</span></td><td>86.5 g <span style="color:#b08a2c">+0.2%</span></td></tr>
-      <tr id="2026-12-28"><td><a href="#2026-12-28">2026.12.28</a></td><td class="bj">12-29 05:00</td><td>$10,003 <span style="color:#b08a2c">0.0%</span></td><td>86.4 g <span style="color:#b08a2c">+1.2%</span></td></tr>
-      <tr id="2026-12-24"><td><a href="#2026-12-24">2026.12.24</a></td><td class="bj">12-25 05:00</td><td>$10,000 <span style="color:#b08a2c">−0.2%</span></td><td>85.3 g <span style="color:#b08a2c">−1.0%</span></td></tr>
-      <tr id="2026-12-23"><td><a href="#2026-12-23">2026.12.23</a></td><td class="bj">12-24 05:00</td><td>$10,023 <span style="color:#b08a2c">+0.6%</span></td><td>86.1 g <span style="color:#b08a2c">+0.3%</span></td></tr>
-      <tr id="2026-12-22"><td><a href="#2026-12-22">2026.12.22</a></td><td class="bj">12-23 05:00</td><td>$9,964 <span style="color:#b08a2c">−1.6%</span></td><td>85.9 g <span style="color:#b08a2c">−0.8%</span></td></tr>
-      <tr id="2026-12-21"><td><a href="#2026-12-21">2026.12.21</a></td><td class="bj">12-22 05:00</td><td>$10,127 <span style="color:#b08a2c">−0.4%</span></td><td>86.6 g <span style="color:#b08a2c">+0.7%</span></td></tr>
-      <tr id="2026-12-18"><td><a href="#2026-12-18">2026.12.18</a></td><td class="bj">12-19 05:00</td><td>$10,168 <span style="color:#b08a2c">−0.3%</span></td><td>86.0 g <span style="color:#b08a2c">+1.3%</span></td></tr>
-      <tr id="2026-12-17"><td><a href="#2026-12-17">2026.12.17</a></td><td class="bj">12-18 05:00</td><td>$10,195 <span style="color:#b08a2c">+2.6%</span></td><td>84.9 g <span style="color:#b08a2c">−0.1%</span></td></tr>
-      <tr id="2026-12-16"><td><a href="#2026-12-16">2026.12.16</a></td><td class="bj">12-17 05:00</td><td>$9,940 <span style="color:#b08a2c">+1.3%</span></td><td>85.0 g <span style="color:#b08a2c">+4.0%</span></td></tr>
-      <tr id="2026-12-15"><td><a href="#2026-12-15">2026.12.15</a></td><td class="bj">12-16 05:00</td><td>$9,817 <span style="color:#b08a2c">+0.1%</span></td><td>81.7 g <span style="color:#b08a2c">−1.2%</span></td></tr>
-      <tr id="2026-12-14"><td><a href="#2026-12-14">2026.12.14</a></td><td class="bj">12-15 05:00</td><td>$9,808 <span style="color:#b08a2c">−1.1%</span></td><td>82.7 g <span style="color:#b08a2c">+0.4%</span></td></tr>
-      <tr id="2026-12-11"><td><a href="#2026-12-11">2026.12.11</a></td><td class="bj">12-12 05:00</td><td>$9,916 <span style="color:#b08a2c">+1.0%</span></td><td>82.4 g <span style="color:#b08a2c">+1.1%</span></td></tr>
-      <tr id="2026-12-10"><td><a href="#2026-12-10">2026.12.10</a></td><td class="bj">12-11 05:00</td><td>$9,818 <span style="color:#b08a2c">−2.2%</span></td><td>81.5 g <span style="color:#b08a2c">−0.8%</span></td></tr>
-      <tr id="2026-12-09"><td><a href="#2026-12-09">2026.12.9</a></td><td class="bj">12-10 05:00</td><td>$10,043 <span style="color:#b08a2c">+1.4%</span></td><td>82.2 g <span style="color:#b08a2c">+1.2%</span></td></tr>
-      <tr id="2026-12-08"><td><a href="#2026-12-08">2026.12.8</a></td><td class="bj">12-09 05:00</td><td>$9,908 <span style="color:#b08a2c">−0.3%</span></td><td>81.2 g <span style="color:#b08a2c">−0.6%</span></td></tr>
-      <tr id="2026-12-07"><td><a href="#2026-12-07">2026.12.7</a></td><td class="bj">12-08 05:00</td><td>$9,936 <span style="color:#b08a2c">−1.2%</span></td><td>81.7 g <span style="color:#b08a2c">−1.3%</span></td></tr>
-      <tr id="2026-12-04"><td><a href="#2026-12-04">2026.12.4</a></td><td class="bj">12-05 05:00</td><td>$10,060 <span style="color:#b08a2c">−2.0%</span></td><td>82.7 g <span style="color:#b08a2c">−2.4%</span></td></tr>
-      <tr id="2026-12-03"><td><a href="#2026-12-03">2026.12.3</a></td><td class="bj">12-04 05:00</td><td>$10,270 <span style="color:#b08a2c">+1.8%</span></td><td>84.7 g <span style="color:#b08a2c">−0.5%</span></td></tr>
-      <tr id="2026-12-02"><td><a href="#2026-12-02">2026.12.2</a></td><td class="bj">12-03 05:00</td><td>$10,087 <span style="color:#b08a2c">−0.6%</span></td><td>85.1 g <span style="color:#b08a2c">−2.2%</span></td></tr>
-      <tr id="2026-12-01"><td><a href="#2026-12-01">2026.12.1</a></td><td class="bj">12-02 05:00</td><td>$10,147 <span style="color:#b08a2c">+1.4%</span></td><td>87.0 g <span style="color:#b08a2c">+2.5%</span></td></tr>
-      <tr id="2026-11-30"><td><a href="#2026-11-30">2026.11.30</a></td><td class="bj">12-01 05:00</td><td>$10,006 <span style="color:#b08a2c">+0.0%</span></td><td>84.9 g <span style="color:#b08a2c">+0.0%</span></td></tr>
+      <tr id="2026-12-31"><td><a href="#2026-12-31">2026.12.31</a></td><td class="bj">01-01 05:00</td><td><td class="drag" title="手续费 −$1.09 ｜ 合计损耗 $1.09">−$1.09</td></td><td>$9,843 <span style="color:#b08a2c">−0.1%</span></td><td>85.4 g <span style="color:#b08a2c">−1.6%</span></td></tr>
+      <tr id="2026-12-30"><td><a href="#2026-12-30">2026.12.30</a></td><td class="bj">12-31 05:00</td><td><td class="drag" title="汇兑调整 −$0.27 ｜ 合计损耗 $0.27">−$0.27</td></td><td>$9,857 <span style="color:#b08a2c">−0.6%</span></td><td>86.8 g <span style="color:#b08a2c">+0.3%</span></td></tr>
+      <tr id="2026-12-29"><td><a href="#2026-12-29">2026.12.29</a></td><td class="bj">12-30 05:00</td><td><td class="drag"></td></td><td>$9,913 <span style="color:#b08a2c">−0.9%</span></td><td>86.5 g <span style="color:#b08a2c">+0.2%</span></td></tr>
+      <tr id="2026-12-28"><td><a href="#2026-12-28">2026.12.28</a></td><td class="bj">12-29 05:00</td><td><td class="drag"></td></td><td>$10,003 <span style="color:#b08a2c">0.0%</span></td><td>86.4 g <span style="color:#b08a2c">+1.2%</span></td></tr>
+      <tr id="2026-12-24"><td><a href="#2026-12-24">2026.12.24</a></td><td class="bj">12-25 05:00</td><td><td class="drag"></td></td><td>$10,000 <span style="color:#b08a2c">−0.2%</span></td><td>85.3 g <span style="color:#b08a2c">−1.0%</span></td></tr>
+      <tr id="2026-12-23"><td><a href="#2026-12-23">2026.12.23</a></td><td class="bj">12-24 05:00</td><td><td class="drag"></td></td><td>$10,023 <span style="color:#b08a2c">+0.6%</span></td><td>86.1 g <span style="color:#b08a2c">+0.3%</span></td></tr>
+      <tr id="2026-12-22"><td><a href="#2026-12-22">2026.12.22</a></td><td class="bj">12-23 05:00</td><td><td class="drag"></td></td><td>$9,964 <span style="color:#b08a2c">−1.6%</span></td><td>85.9 g <span style="color:#b08a2c">−0.8%</span></td></tr>
+      <tr id="2026-12-21"><td><a href="#2026-12-21">2026.12.21</a></td><td class="bj">12-22 05:00</td><td><td class="drag"></td></td><td>$10,127 <span style="color:#b08a2c">−0.4%</span></td><td>86.6 g <span style="color:#b08a2c">+0.7%</span></td></tr>
+      <tr id="2026-12-18"><td><a href="#2026-12-18">2026.12.18</a></td><td class="bj">12-19 05:00</td><td><td class="drag" title="股息入账 +$20.12 ｜ 预扣税 −$2.24 ｜ 合计损耗 $2.24">−$2.24</td></td><td>$10,168 <span style="color:#b08a2c">−0.3%</span></td><td>86.0 g <span style="color:#b08a2c">+1.3%</span></td></tr>
+      <tr id="2026-12-17"><td><a href="#2026-12-17">2026.12.17</a></td><td class="bj">12-18 05:00</td><td><td class="drag"></td></td><td>$10,195 <span style="color:#b08a2c">+2.6%</span></td><td>84.9 g <span style="color:#b08a2c">−0.1%</span></td></tr>
+      <tr id="2026-12-16"><td><a href="#2026-12-16">2026.12.16</a></td><td class="bj">12-17 05:00</td><td><td class="drag"></td></td><td>$9,940 <span style="color:#b08a2c">+1.3%</span></td><td>85.0 g <span style="color:#b08a2c">+4.0%</span></td></tr>
+      <tr id="2026-12-15"><td><a href="#2026-12-15">2026.12.15</a></td><td class="bj">12-16 05:00</td><td><td class="drag"></td></td><td>$9,817 <span style="color:#b08a2c">+0.1%</span></td><td>81.7 g <span style="color:#b08a2c">−1.2%</span></td></tr>
+      <tr id="2026-12-14"><td><a href="#2026-12-14">2026.12.14</a></td><td class="bj">12-15 05:00</td><td><td class="drag"></td></td><td>$9,808 <span style="color:#b08a2c">−1.1%</span></td><td>82.7 g <span style="color:#b08a2c">+0.4%</span></td></tr>
+      <tr id="2026-12-11"><td><a href="#2026-12-11">2026.12.11</a></td><td class="bj">12-12 05:00</td><td><td class="drag"></td></td><td>$9,916 <span style="color:#b08a2c">+1.0%</span></td><td>82.4 g <span style="color:#b08a2c">+1.1%</span></td></tr>
+      <tr id="2026-12-10"><td><a href="#2026-12-10">2026.12.10</a></td><td class="bj">12-11 05:00</td><td><td class="drag"></td></td><td>$9,818 <span style="color:#b08a2c">−2.2%</span></td><td>81.5 g <span style="color:#b08a2c">−0.8%</span></td></tr>
+      <tr id="2026-12-09"><td><a href="#2026-12-09">2026.12.9</a></td><td class="bj">12-10 05:00</td><td><td class="drag"></td></td><td>$10,043 <span style="color:#b08a2c">+1.4%</span></td><td>82.2 g <span style="color:#b08a2c">+1.2%</span></td></tr>
+      <tr id="2026-12-08"><td><a href="#2026-12-08">2026.12.8</a></td><td class="bj">12-09 05:00</td><td><td class="drag"></td></td><td>$9,908 <span style="color:#b08a2c">−0.3%</span></td><td>81.2 g <span style="color:#b08a2c">−0.6%</span></td></tr>
+      <tr id="2026-12-07"><td><a href="#2026-12-07">2026.12.7</a></td><td class="bj">12-08 05:00</td><td><td class="drag"></td></td><td>$9,936 <span style="color:#b08a2c">−1.2%</span></td><td>81.7 g <span style="color:#b08a2c">−1.3%</span></td></tr>
+      <tr id="2026-12-04"><td><a href="#2026-12-04">2026.12.4</a></td><td class="bj">12-05 05:00</td><td><td class="drag"></td></td><td>$10,060 <span style="color:#b08a2c">−2.0%</span></td><td>82.7 g <span style="color:#b08a2c">−2.4%</span></td></tr>
+      <tr id="2026-12-03"><td><a href="#2026-12-03">2026.12.3</a></td><td class="bj">12-04 05:00</td><td><td class="drag" title="资金拆借利息 −$0.91 ｜ 合计损耗 $0.91">−$0.91</td></td><td>$10,270 <span style="color:#b08a2c">+1.8%</span></td><td>84.7 g <span style="color:#b08a2c">−0.5%</span></td></tr>
+      <tr id="2026-12-02"><td><a href="#2026-12-02">2026.12.2</a></td><td class="bj">12-03 05:00</td><td><td class="drag"></td></td><td>$10,087 <span style="color:#b08a2c">−0.6%</span></td><td>85.1 g <span style="color:#b08a2c">−2.2%</span></td></tr>
+      <tr id="2026-12-01"><td><a href="#2026-12-01">2026.12.1</a></td><td class="bj">12-02 05:00</td><td><td class="drag" title="股息入账 +$19.99 ｜ 预扣税 −$2.22 ｜ 合计损耗 $2.22">−$2.22</td></td><td>$10,147 <span style="color:#b08a2c">+1.4%</span></td><td>87.0 g <span style="color:#b08a2c">+2.5%</span></td></tr>
+      <tr id="2026-11-30"><td><a href="#2026-11-30">2026.11.30</a></td><td class="bj">12-01 05:00</td><td><td class="drag"></td></td><td>$10,006 <span style="color:#b08a2c">+0.0%</span></td><td>84.9 g <span style="color:#b08a2c">+0.0%</span></td></tr>
     </tbody>
   </table>
   
+    <div class="micro">小账｜股息入账 <b>+$40.11</b>（2 笔）｜预扣税 −$4.46｜佣金 −$1.09｜借款利息 −$0.91｜汇兑调整 −$0.27｜<b>合计损耗 $6.73</b>（占起始总值 0.07%）｜净贡献 +$33.38<br>Micro ledger · dividends <b>+$40.11</b> (2) · withholding tax −$4.46 · commissions −$1.09 · interest −$0.91 · FX −$0.27 · <b>total drag $6.73</b> (0.07% of the start) · net +$33.38</div>
 
   <div class="goldref">
     GOLD 2026.11.30 · $117.86 / GRAM<br>
