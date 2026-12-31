@@ -52,6 +52,7 @@ th:nth-child(3),td:nth-child(3){width:auto;text-align:right;white-space:nowrap;p
 th:nth-child(4),td:nth-child(4){text-align:center;white-space:nowrap;padding-right:130px}
 th:nth-child(5),td:nth-child(5){text-align:right;white-space:nowrap}
 td.drag,th.drag{color:#a8684f;font-variant-numeric:tabular-nums}
+th.drag .ls{display:none}
 th.drag{font-size:11px}
 th.drag i{color:#c9a08e}
 td.bj,th.bj{font-size:13px;color:#a8a595;font-variant-numeric:tabular-nums}
@@ -74,6 +75,8 @@ tr:target{background:#fbf8ea}
   .gram{font-size:19px}
   .date{font-size:16px}
   table{table-layout:fixed}
+  th.drag .lg{display:none}
+  th.drag .ls{display:inline}
   td,th{word-break:break-word}
   td,th:nth-child(1){font-size:12px}
   th i{display:none}
@@ -117,7 +120,7 @@ tr:target{background:#fbf8ea}
     <thead><tr>
       <th>日期<i>US close</i></th>
       <th class="bj">北京时间<i>Beijing time</i></th>
-      <th class="drag">损耗/股息总值<i>Net divs</i></th>
+      <th class="drag"><span class="lg">损耗/股息总值</span><span class="ls">损耗/股息</span><i>Net divs</i></th>
       <th>账户总值<i>Account value</i></th>
       <th>黄金计价<i>Measured in gold</i></th>
     </tr></thead>
