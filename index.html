@@ -47,8 +47,8 @@ td{padding:11px 0;border-bottom:1px solid #f0eee6;font-size:15px}
 /* 表格列宽：第 3 列（损耗）吃掉所有余量，数字贴在右边、紧挨着「账户总值」；
    第 4 列表头和数字都用 center，右侧留 130px 呼吸位，等于「账户总值」与「黄金计价」的间距。 */
 th:nth-child(1),td:nth-child(1){padding-right:38px}
-th:nth-child(2),td:nth-child(2){width:auto}
-th:nth-child(3),td:nth-child(3){width:100%;text-align:right;white-space:nowrap;padding-right:26px}
+th:nth-child(2),td:nth-child(2){width:100%}
+th:nth-child(3),td:nth-child(3){width:auto;text-align:right;white-space:nowrap;padding-right:26px}
 th:nth-child(4),td:nth-child(4){text-align:center;white-space:nowrap;padding-right:130px}
 th:nth-child(5),td:nth-child(5){text-align:right;white-space:nowrap}
 td.drag,th.drag{color:#a8684f;font-variant-numeric:tabular-nums}
@@ -76,7 +76,7 @@ tr:target{background:#fbf8ea}
   td,th:nth-child(1){font-size:13px}
   th:nth-child(1),td:nth-child(1){padding-right:0}
   th:nth-child(2),td:nth-child(2){width:auto}
-  th:nth-child(3),td:nth-child(3){padding-right:0;white-space:normal}
+  th:nth-child(3),td:nth-child(3){width:auto;padding-right:0;white-space:normal}
   th:nth-child(4),td:nth-child(4){white-space:normal}
   th:nth-child(5),td:nth-child(5){white-space:normal}
   td.drag,th.drag{font-size:12px}
